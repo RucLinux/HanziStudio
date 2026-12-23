@@ -91,11 +91,7 @@ HanziStudio 是一款用 **C++ / Qt 6** 开发的 Windows 汉字学习软件，�
 - **操作系统**：Windows 10（1809 及以上）/ Windows 11，64 位
 - **磁盘空间**：建议至少 300MB 可用空间
 
-> V1.0.2 目前只提供 Windows 版。
-
 ## 运行方式
-
-绿色版，无需安装 Python 或 Qt。
 
 1. 从上方网盘下载发行包并完整解压到可写目录。
 2. 运行 `HanziStudio.exe`。
