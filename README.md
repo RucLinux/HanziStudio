@@ -1,9 +1,10 @@
-# HanziStudio 汉字学习软件
+# HanziStudio 汉字学习软件 V1.0.2
 
-HanziStudio 是一款支持 **Windows / Linux** 的汉字学习软件，聚焦「学字-拼音-笔顺-复习-考试-打印」完整闭环，适合长期系统学习中文。
+HanziStudio 是一款用 **C++ / Qt 6** 开发的 Windows 汉字学习软件，聚焦「学字-拼音-笔顺-复习-考试-打印」完整闭环，适合长期系统学习中文。
 
 ## 基本信息
 
+- **当前版本**：V1.0.2
 - **作者**：RucLinux  
 - **官网**：<https://www.myzhenai.com.cn/>  
 - **中文介绍**：<https://www.myzhenai.com.cn/hanzi/hanzi-cn.html>  
@@ -30,9 +31,9 @@ HanziStudio 是一款支持 **Windows / Linux** 的汉字学习软件，聚焦�
 ### 2) 拼音学习
 - 自动获取汉字拼音
 - 数字声调转换为声调符号
-- 语音朗读（本地 + 在线可选）
+- 语音朗读（离线，使用系统语音）
 
-集成了 Windows SAPI（Windows）与在线语音方案（可选），支持自动降级。
+使用 Windows 自带的 SAPI 语音引擎，无需联网。
 
 ### 3) 笔划学习
 - 提供准确笔顺
@@ -68,20 +69,15 @@ HanziStudio 是一款支持 **Windows / Linux** 的汉字学习软件，聚焦�
 
 - **16,863+** 汉字数据（含偏旁部首等）
 - 覆盖拼音、组词、笔划等学习字段
-- 数据库文件约 **68MB**
+- 组词 **11 万条以上**
+- 数据库文件约 **88MB**
 
 ## 技术架构
 
-### 主要技术
-- **Python**
-- **PyQt5**：主图形界面与交互框架
-- **SQLite3**：学习数据存储
-- **pypinyin**：拼音转换
-
-### 可选与平台相关能力
-- **Windows SAPI / pywin32**：Windows 语音与系统集成
-- **gTTS（可选）**：在线语音支持
-- **cryptography（可选）**：数据加密相关能力
+- **C++17**
+- **Qt 6**（Widgets、Sql）：图形界面与数据访问
+- **SQLite3**：汉字数据与学习记录
+- **Windows SAPI**：语音朗读
 
 ## 适合哪些人群
 
@@ -92,40 +88,19 @@ HanziStudio 是一款支持 **Windows / Linux** 的汉字学习软件，聚焦�
 
 ## 系统要求
 
-- **操作系统**：Windows 7/10/11、Linux（主流发行版）
-- **Python 版本**：建议 Python 3.8+
-- **磁盘空间**：建议至少 100MB 可用空间
+- **操作系统**：Windows 10（1809 及以上）/ Windows 11，64 位
+- **磁盘空间**：建议至少 300MB 可用空间
 
-## 双系统支持说明
-
-- **Windows**：提供完整功能体验（含 Windows 语音相关能力）
-- **Linux**：支持核心学习功能（汉字/拼音/笔顺/复习/考试/记录/打印）
-- 同一套学习数据可持续使用，适合双系统环境下长期学习
+> V1.0.2 目前只提供 Windows 版。
 
 ## 运行方式
 
-### Windows系统：直接运行绿色版（推荐）
-1. 从上方网盘下载发行包并解压。  
-2. 进入对应平台目录（Windows 或 Linux）。  
-3. 运行主程序 `HanziStudio.exe` 即可。  
+绿色版，无需安装 Python 或 Qt。
 
-### Linux系统：双击运行
+1. 从上方网盘下载发行包并完整解压到可写目录。
+2. 运行 `HanziStudio.exe`。
 
-> Linux 版本已打包完成，解压后将 `Hanzi Studio` 修改成 `HanziStudio` 即可。
-
-1) 安装依赖
-
-```bash
-pip install PyQt5 pypinyin
-```
-
-可选依赖（按需）：
-
-```bash
-pip install cryptography gtts pillow pywin32
-```
-
-> 说明：`pywin32` 和 Windows SAPI 仅在 Windows 下使用；Linux 下建议优先使用已打包的 `HanziStudio` 可执行程序。
+`HanziStudio.exe` 需要和 `advanced_hanzi_learning.db`、`images/` 以及随包的 DLL、插件目录放在一起，请勿单独移动。
 
 ## 使用指南
 
@@ -146,13 +121,16 @@ pip install cryptography gtts pillow pywin32
 ## 常见问题
 
 **Q1：首次运行需要注意什么？**  
-A：首次运行会创建或初始化本地数据库，请确保程序目录可写且磁盘空间充足。
+A：请确认 `advanced_hanzi_learning.db` 与程序在同一目录，并且该目录可写。
 
 **Q2：语音播放不工作怎么办？**  
-A：先检查系统音频设备；Windows 下请确认系统语音组件可用。在线语音不可用时，程序会降级处理。
+A：先检查系统音量和音频设备，再确认已安装中文语音（设置 → 时间和语言 → 语音）。
 
 **Q3：学习记录在哪里？**  
-A：学习记录保存在 SQLite 数据库中（如 `advanced_hanzi_learning.db`），升级前建议先备份该文件。
+A：学习记录保存在 SQLite 数据库中（如 `advanced_hanzi_learning.db`），升级前请先备份该文件，不要用新版里的同名文件直接覆盖，否则学习记录会丢失。
+
+**Q4：如何获取新版本？**  
+A：打开“关于”窗口，点击“打开官网”访问 <https://www.myzhenai.com.cn/>。
 
 ## 技术支持
 
@@ -161,7 +139,7 @@ A：学习记录保存在 SQLite 数据库中（如 `advanced_hanzi_learning.db`
 
 ---
 
-© 2025 HanziStudio. All rights reserved.
+© 2025-2026 HanziStudio. All rights reserved.
 
 
 <img width="1202" height="832" alt="_20260423162529_191_24" src="https://github.com/user-attachments/assets/45615301-6a14-4cc4-98d5-0eb649381348" />
@@ -177,4 +155,6 @@ A：学习记录保存在 SQLite 数据库中（如 `advanced_hanzi_learning.db`
 
 
 <img width="1582" height="1005" alt="_20260423162428_186_24" src="https://github.com/user-attachments/assets/f147ca57-9322-4c4c-ab5e-792181a84226" />
+
+
 
